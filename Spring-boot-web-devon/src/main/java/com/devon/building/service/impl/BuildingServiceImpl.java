@@ -7,6 +7,7 @@ import com.devon.building.entity.RentArea;
 import com.devon.building.entity.User;
 import com.devon.building.model.dto.AssignmentBuildingDTO;
 import com.devon.building.model.dto.BuildingDTO;
+import com.devon.building.model.dto.BuildingResponseDTO;
 import com.devon.building.model.dto.ResponseDTO;
 import com.devon.building.model.request.BuildingSearchRequest;
 import com.devon.building.model.response.BuildingSearchResponse;
@@ -45,7 +46,7 @@ public class BuildingServiceImpl implements BuildingService {
 
     @Override
     public void assignBuilding(AssignmentBuildingDTO assignmentBuildingDTO) {
-        Building building = buildingRepository.findById(assignmentBuildingDTO.getBuildingId()).orElseThrow(() -> new EntityNotFoundException("Không tìm thấy tòa nhà"));
+        Building building = buildingRepository.findById(assignmentBuildingDTO.getBuildingId()).orElseThrow(() -> new EntityNotFoundException("Not Found Building"));
         List<User> staffs = userRepository.findAllById(assignmentBuildingDTO.getStaffIds());
         building.setStaffs(staffs);
         saveBuildingFinal(building);
@@ -77,33 +78,34 @@ public class BuildingServiceImpl implements BuildingService {
     }
 
     @Override
-    public void saveBuilding(BuildingDTO buildingDTO) {
+    public BuildingResponseDTO saveBuilding(BuildingDTO buildingDTO) {
         Building building = buildingConvertor.toBuilding(buildingDTO);
         String rentAreaStr = buildingDTO.getRentArea();
         List<RentArea> rentAreas = formatAndSaveRentAreas(rentAreaStr, building);
         building.setRentAreas(rentAreas);
         convertToByte(buildingDTO, building);
         buildingRepository.saveAndFlush(building);
-        buildingConvertor.toBuildingResponseDTO(building);
+        return buildingConvertor.toBuildingResponseDTO(building);
     }
 
     @Override
-    public void updateBuilding(BuildingDTO buildingDTO) {
-        Building building = buildingRepository.findById(buildingDTO.getId()).orElseThrow(() -> new EntityNotFoundException("Building not found"));
-        buildingConvertor.toBuilding(buildingDTO);
-        building.getRentAreas().clear();
+    public BuildingResponseDTO updateBuilding(BuildingDTO buildingDTO) {
+        buildingRepository.findById(buildingDTO.getId()).orElseThrow(() -> new EntityNotFoundException("Building not found"));
+        Building building = buildingConvertor.toBuilding(buildingDTO);
         String rentAreaStr = buildingDTO.getRentArea();
         List<RentArea> rentAreas = formatAndSaveRentAreas(rentAreaStr, building);
-        building.getRentAreas().addAll(rentAreas);
+        building.setRentAreas(rentAreas);
         convertToByte(buildingDTO, building);
-        buildingRepository.saveAndFlush(building);
-        buildingConvertor.toBuildingResponseDTO(building);
+        building = buildingRepository.saveAndFlush(building);
+        return buildingConvertor.toBuildingResponseDTO(building);
     }
 
     @Override
     public void deleteBuilding(List<Long> ids) {
         if (!ids.isEmpty()) {
             buildingRepository.deleteByIdIn(ids);
+        }else{
+            throw new IllegalArgumentException("Id must be required to delete building");
         }
     }
 

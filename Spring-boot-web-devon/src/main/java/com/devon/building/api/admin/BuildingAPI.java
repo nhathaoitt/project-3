@@ -21,7 +21,7 @@ public class BuildingAPI {
     private BuildingService buildingService;
 
     @PostMapping
-    public ResponseEntity<Object> addBuilding(@RequestBody @Valid BuildingDTO buildingDTO, BindingResult bindingResult) {
+    public ResponseEntity<ResponseDTO> addBuilding(@RequestBody @Valid BuildingDTO buildingDTO, BindingResult bindingResult) {
         ResponseDTO responseDTO = new ResponseDTO();
         if (bindingResult.hasErrors()) {
             List<String> errors = bindingResult.getFieldErrors().stream().map(FieldError::getDefaultMessage).toList();
@@ -35,7 +35,7 @@ public class BuildingAPI {
     }
 
     @PutMapping
-    public ResponseEntity<Object> updateBuilding(@RequestBody @Valid BuildingDTO buildingDTO, BindingResult bindingResult) {
+    public ResponseEntity<ResponseDTO> updateBuilding(@RequestBody @Valid BuildingDTO buildingDTO, BindingResult bindingResult) {
         ResponseDTO responseDTO = new ResponseDTO();
         if (bindingResult.hasErrors()) {
             List<String> errors = bindingResult.getFieldErrors().stream().map(FieldError::getDefaultMessage).toList();
@@ -54,7 +54,7 @@ public class BuildingAPI {
     }
 
     @DeleteMapping("/{ids}")
-    public ResponseEntity<Object> deleteBuilding(@PathVariable List<Long> ids) {
+    public ResponseEntity<ResponseDTO> deleteBuilding(@PathVariable List<Long> ids) {
         ResponseDTO responseDTO = new ResponseDTO();
         if (!ids.isEmpty()) {
             // xuong service xu ly
@@ -62,26 +62,26 @@ public class BuildingAPI {
             responseDTO.setMessage("Successfully deleted Building");
         } else {
             responseDTO.setMessage("Failed to delete Building");
-            responseDTO.setDetail(List.of("Deleted failed"));
+            responseDTO.setDetail(List.of("To delete building, Id is required"));
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(responseDTO);
         }
         return ResponseEntity.status(HttpStatus.OK).body(responseDTO);
     }
 
     @GetMapping
-    public ResponseEntity<Object> getStaffs(@RequestParam(name = "buildingId", required = true) Long buildingId) {
+    public ResponseEntity<ResponseDTO> getStaffs(@RequestParam(name = "buildingId", required = true) Long buildingId) {
         return ResponseEntity.status(HttpStatus.OK).body(buildingService.loadStaffs(buildingId));
     }
 
     @PostMapping("/assign")
-    public ResponseEntity<Object> assignBuilding(@RequestBody @Valid AssignmentBuildingDTO assignmentBuildingDTO, BindingResult bindingResult) {
+    public ResponseEntity<ResponseDTO> assignBuilding(@RequestBody @Valid AssignmentBuildingDTO assignmentBuildingDTO, BindingResult bindingResult) {
         ResponseDTO responseDTO = new ResponseDTO();
-        if (assignmentBuildingDTO.getBuildingId() != null || assignmentBuildingDTO.getStaffIds() != null) {
+        if (assignmentBuildingDTO.getBuildingId() != null && assignmentBuildingDTO.getStaffIds() != null) {
             buildingService.assignBuilding(assignmentBuildingDTO);
             responseDTO.setMessage("Successfully assigned Building");
         } else {
             responseDTO.setMessage("Failed to assign Building");
-            responseDTO.setDetail(List.of("Failed to assign Building"));
+            responseDTO.setDetail(List.of("To assign building, BuildingId and StaffIds are required"));
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(responseDTO);
         }
         return ResponseEntity.status(HttpStatus.OK).body(responseDTO);

@@ -2,6 +2,7 @@ package com.devon.building.service;
 
 import com.devon.building.model.dto.AssignmentBuildingDTO;
 import com.devon.building.model.dto.BuildingDTO;
+import com.devon.building.model.dto.BuildingResponseDTO;
 import com.devon.building.model.dto.ResponseDTO;
 import com.devon.building.model.request.BuildingSearchRequest;
 import com.devon.building.model.response.BuildingSearchResponse;
@@ -18,9 +19,9 @@ public interface BuildingService {
 
     BuildingDTO getBuildingById(long id);
 
-    void saveBuilding(BuildingDTO buildingDTO);
+    BuildingResponseDTO saveBuilding(BuildingDTO buildingDTO);
 
-    void updateBuilding(BuildingDTO buildingDTO);
+    BuildingResponseDTO updateBuilding(BuildingDTO buildingDTO);
 
     void deleteBuilding(List<Long> id);
 }

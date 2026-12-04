@@ -17,4 +17,5 @@ public class CustomerResponseDTO extends AbstractDTO {
     String companyName;
     String demand;
     String status;
+    Boolean active;
 }

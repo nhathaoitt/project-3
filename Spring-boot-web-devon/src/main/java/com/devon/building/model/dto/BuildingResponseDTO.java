@@ -30,8 +30,8 @@ public class BuildingResponseDTO extends AbstractDTO {
     private String note;
     private String rentArea; // "100,200,300"
     private String managerName;
-    private String managerPhoneNumber;
-    private Long rentPrice;
+    private String managerPhone;
+    private Long price;
     private String serviceFee;
     private Long brokerageFee;
 }

@@ -98,12 +98,12 @@ public class WebSecurityConfig {
         return new CustomSuccessHandler();
     }
 
-    @Bean
-    public AuditorAware<String> auditorProvider() {
-        return () -> {
-            return Optional.ofNullable(
-                    SecurityContextHolder.getContext().getAuthentication().getName()
-            );
-        };
-    }
+//    @Bean
+//    public AuditorAware<String> auditorProvider() {
+//        return () -> {
+//            return Optional.ofNullable(
+//                    SecurityContextHolder.getContext().getAuthentication().getName()
+//            );
+//        };
+//    }
 }

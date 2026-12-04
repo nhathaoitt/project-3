@@ -12,7 +12,9 @@ import com.devon.building.service.CustomerService;
 import com.devon.building.service.TransactionService;
 import com.devon.building.service.UserService;
 import com.devon.building.utils.SecurityUtils;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -20,14 +22,18 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("/admin/customers")
+@RequestMapping("/{api.prefix}/customers")
 @RequiredArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CustomerController {
-    private final CustomerService customerService;
-    private final UserService userService;
-    private final TransactionService transactionService;
+    CustomerService customerService;
+    UserService userService;
+    TransactionService transactionService;
     private static final String CUSTOMER = "customer";
     private static final String STATUS = "status";
+    private static final String CSKH = "CSKH";
+    private static final String DDX = "DDX";
+
 
     @GetMapping("/list")
     public String listCustomers(@RequestParam(value = "page", defaultValue = "1") String pagetr, @ModelAttribute CustomerSearchRequest customerSearchRequest, Model model) {
@@ -76,8 +82,8 @@ public class CustomerController {
         model.addAttribute(CUSTOMER, customer);
         model.addAttribute(STATUS, Status.getStatus());
         model.addAttribute("transaction", Transaction.getStatus());
-        model.addAttribute("transactionCSKH", transactionService.getTransactions(id, "CSKH"));
-        model.addAttribute("transactionDDX", transactionService.getTransactions(id, "DDX"));
+        model.addAttribute("transactionCSKH", transactionService.getTransactions(id, CSKH));
+        model.addAttribute("transactionDDX", transactionService.getTransactions(id, DDX));
         return "/admin/customer/customerEdit";
     }
 }

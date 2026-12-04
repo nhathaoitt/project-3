@@ -9,7 +9,7 @@ import com.devon.building.pagination.PaginationResult;
 import java.util.List;
 
 public interface CustomerService {
-    void saveCustomer(CustomerDTO customerDTO);
+    CustomerResponseDTO saveCustomer(CustomerDTO customerDTO);
 
     PaginationResult<CustomerResponseDTO> getCustomers(CustomerSearchRequest customerSearchRequest, int page, int maxResult, int maxNavigationPage);
 
@@ -19,7 +19,7 @@ public interface CustomerService {
 
     CustomerDTO getCustomerById(Long customerId);
 
-    void updateCustomer(CustomerDTO customerDTO);
+    CustomerResponseDTO updateCustomer(CustomerDTO customerDTO);
 
     void deleteCustomer(List<Long> ids);
 

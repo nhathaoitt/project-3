@@ -19,6 +19,7 @@ public class CustomerConvertor {
                 .email(customer.getEmail())
                 .demand(customer.getDemand())
                 .status(customer.getStatus())
+                .active(customer.getActive())
                 .build();
         customerResponse.setId(customer.getId());
         customerResponse.setCreatedBy(customer.getCreatedBy());

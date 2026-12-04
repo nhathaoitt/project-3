@@ -35,7 +35,7 @@ public class BuildingConvertor {
     }
 
     public Building toBuilding(BuildingDTO buildingDTO) {
-        String typeCodeResult = buildingDTO.getTypeCode().stream().filter(typeCode -> typeCode != null && !typeCode.isBlank()).collect(Collectors.joining(", "));
+        String typeCodeResult = buildingDTO.getTypeCode().stream().filter(typeCode -> typeCode != null && !typeCode.isBlank()).collect(Collectors.joining(","));
         Building building = modelMapper.map(buildingDTO, Building.class);
         building.setTypeCode(typeCodeResult);
         return building;
@@ -49,9 +49,10 @@ public class BuildingConvertor {
         return buildingDTO;
     }
 
-    public void toBuildingResponseDTO(Building building) {
+    public BuildingResponseDTO toBuildingResponseDTO(Building building) {
         BuildingResponseDTO responseDTO = modelMapper.map(building, BuildingResponseDTO.class);
         responseDTO.setRentArea(building.getRentAreas().stream().map(area -> area.getValue().toString()).collect(Collectors.joining(", ")));
+        return responseDTO;
     }
 }
 

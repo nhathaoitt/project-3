@@ -36,7 +36,7 @@ public class CustomerServiceImpl implements CustomerService {
     private final ModelMapper modelMapper;
 
     @Override
-    public void saveCustomer(CustomerDTO customerDTO) {
+    public CustomerResponseDTO saveCustomer(CustomerDTO customerDTO) {
         String phone = (customerDTO.getPhone() != null) ? customerDTO.getPhone().trim() : "";
         if (customerRepository.existsByPhoneAndActiveTrue(phone)) {
             throw new IllegalArgumentException("Phone number already exists");
@@ -44,6 +44,7 @@ public class CustomerServiceImpl implements CustomerService {
         Customer newCustomer = modelMapper.map(customerDTO, Customer.class);
         newCustomer.setActive(true);
         customerRepository.saveAndFlush(newCustomer);
+        return customerConvertor.toCustomerResponse(newCustomer);
     }
 
     @Override
@@ -92,10 +93,11 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public void updateCustomer(CustomerDTO customerDTO) {
+    public CustomerResponseDTO updateCustomer(CustomerDTO customerDTO) {
         Customer existcustomer = customerRepository.findById(customerDTO.getId()).orElseThrow(() -> new EntityNotFoundException("Not found"));
         modelMapper.map(customerDTO, existcustomer);
         saveAll(existcustomer);
+        return customerConvertor.toCustomerResponse(existcustomer);
     }
 
     @Override
